@@ -40,11 +40,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
 @media (min-width:768px) and (max-width:1023px){.chi-sidebar__top .chi-sidebar__trigger{align-self:center}}
 @media (min-width:1024px){html[data-chi-sidebar-collapsed] .chi-sidebar__top .chi-sidebar__trigger{align-self:center}}
 .nav-menu{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:auto;scrollbar-width:thin}
-.nav-item{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 11px;border-radius:8px;border:1px solid transparent;color:var(--chi-color-text-muted);font-size:13px;font-weight:550;text-decoration:none;transition:background var(--nav-transition),color var(--nav-transition),border-color var(--nav-transition)}
+.nav-item{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 11px;border-radius:6px;border:1px solid transparent;color:var(--chi-color-text-muted);font-size:13px;font-weight:550;text-decoration:none;transition:background var(--nav-transition),color var(--nav-transition),box-shadow var(--nav-transition)}
 .nav-item svg{color:var(--nav-color-text-subtle)}
 .nav-item:hover{background:var(--nav-color-page-soft);color:var(--nav-color-text-strong)}
-.nav-item.active{background:var(--nav-color-accent-soft);border-color:var(--nav-color-accent-border);color:var(--chi-color-accent-hover);font-weight:700}
-html[data-chi-theme="dark"] .nav-item.active{color:var(--chi-color-accent-hover)}
+/* 選中態：左側站色直線＋極淡底＋點綴色粗體，不用全寬描邊框（像輸入框） */
+.nav-item.active{background:var(--chi-color-panel-muted);border-color:transparent;box-shadow:inset 3px 0 0 var(--chi-color-brand);color:var(--chi-color-accent-tech);font-weight:800}
 .nav-item.active svg{color:var(--chi-color-accent)}
 .nav-divider{height:1px;background:var(--nav-color-border);margin:12px 5px}
 /* nav 站覆寫：.chi-main 恢復全幅，topbar 貼齊側邊欄與視窗頂、不留灰縫。
@@ -84,7 +84,7 @@ kbd{padding:2px 5px;border:1px solid var(--chi-color-border-strong);border-radiu
 .home-block-tabs::-webkit-scrollbar,.category-subcategories::-webkit-scrollbar{display:none}
 .page-tab{flex:0 0 auto;padding:6px 12px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--chi-color-text-muted);font-size:12px;cursor:pointer;transition:all var(--nav-transition)}
 .page-tab:hover{background:var(--nav-color-page-soft);color:var(--nav-color-text-strong)}
-.page-tab.active{border-color:var(--nav-color-accent-border);background:var(--nav-color-accent-soft);color:var(--chi-color-accent-hover);font-weight:700}
+.page-tab.active{border-color:transparent;background:transparent;box-shadow:inset 0 -2px 0 var(--chi-color-brand);color:var(--chi-color-accent-tech);font-weight:800}
 .home-block-body,.content-frame,.category-page-body{min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .card{position:relative;min-width:0;padding:0;border:1px solid var(--nav-color-border);border-radius:10px;background:var(--chi-color-surface);transition:transform var(--nav-transition),border-color var(--nav-transition),background var(--nav-transition),box-shadow var(--nav-transition)}
@@ -246,7 +246,9 @@ kbd{border-radius:5px;border-bottom-width:2px;background:var(--chi-color-panel-m
 .section-open:hover{color:var(--chi-color-accent-tech)}
 .home-block-tabs,.category-subcategories{border-bottom:none;gap:8px}
 .page-tab{border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:700}
-.page-tab.active{border-color:var(--chi-color-brand);background:var(--chi-color-panel-muted);color:var(--chi-color-accent)}
+.page-tab{border-radius:0}
+.page-tab:hover{background:transparent;color:var(--chi-color-text-primary)}
+.page-tab.active{border-color:transparent;background:transparent;box-shadow:inset 0 -2px 0 var(--chi-color-brand);color:var(--chi-color-accent-tech)}
 .card{border-radius:14px;background:var(--chi-color-panel);border-color:var(--chi-color-line)}
 .card:hover{border-color:var(--chi-color-brand);box-shadow:none}
 .card-logo-container{border-radius:11px;background:var(--chi-color-panel-muted);border-color:var(--chi-color-line)}
