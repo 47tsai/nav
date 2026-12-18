@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.288.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #2 from 47tsai/fix/nav-token-client-id",
+    "commit": "d69db483b081cf7b874981862f9a1f7e026b1b61"
+  },
+  {
     "version": "3.0.287.1",
     "date": "2026-11-16",
     "type": "commit",

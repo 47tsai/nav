@@ -1,6 +1,6 @@
 {
-  "version": "3.0.287.1",
-  "date": "2026-11-16",
+  "version": "3.0.288.1",
+  "date": "2026-12-18",
   "type": "commit",
-  "message": "nav: repin chi-system to 2b8cd04 (100dvh sidebar fix)"
+  "message": "Merge pull request #2 from 47tsai/fix/nav-token-client-id"
 }
