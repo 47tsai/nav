@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.292.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #6 from 47tsai/fix/sidebar-active-no-inset-bar",
+    "commit": "d8a1121b067197045f9f39ad61ac32ee756e61d8"
+  },
+  {
     "version": "3.0.291.1",
     "date": "2026-12-18",
     "type": "commit",

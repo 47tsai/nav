@@ -1,6 +1,6 @@
 {
-  "version": "3.0.291.1",
+  "version": "3.0.292.1",
   "date": "2026-12-18",
   "type": "commit",
-  "message": "Merge pull request #5 from 47tsai/fix/category-tile-border"
+  "message": "Merge pull request #6 from 47tsai/fix/sidebar-active-no-inset-bar"
 }
