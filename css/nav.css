@@ -240,8 +240,9 @@ body{background-color:var(--chi-color-bg);
 kbd{border-radius:5px;border-bottom-width:2px;background:var(--chi-color-panel-muted)}
 .launcher-page,.home-block,.quick-page{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .launcher-page-head h2{font-size:20px;font-weight:900}
+/* 圖示磚：淡底＋髮絲邊框＋站色圖示，邊框不用全飽和站色（放大像粗青邊） */
 .launcher-page-head h2 svg{width:38px;height:38px;padding:10px;border-radius:10px;
-  border-color:var(--chi-color-brand);background:var(--chi-color-panel-muted);color:var(--chi-color-accent)}
+  border-color:var(--chi-color-line);background:var(--chi-color-panel-muted);color:var(--chi-color-accent)}
 .section-open{font-size:12.5px;font-weight:700}
 .section-open:hover{color:var(--chi-color-accent-tech)}
 .home-block-tabs,.category-subcategories{border-bottom:none;gap:8px}
