@@ -1,6 +1,6 @@
 {
-  "version": "3.0.293.1",
+  "version": "3.0.294.1",
   "date": "2026-12-18",
   "type": "commit",
-  "message": "Merge pull request #7 from 47tsai/fix/sidebar-active-override-components-inset"
+  "message": "Merge pull request #8 from 47tsai/chore/repin-chi-system-accent-fix"
 }
