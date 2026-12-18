@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.291.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #5 from 47tsai/fix/category-tile-border",
+    "commit": "830deacbf0dfdbfbf84ed8d5a539dcc7e0025a64"
+  },
+  {
     "version": "3.0.290.1",
     "date": "2026-12-18",
     "type": "commit",
