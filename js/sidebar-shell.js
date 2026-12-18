@@ -42,7 +42,7 @@
     '<div class="chi-sidebar__scrim" data-chi-sidebar-scrim aria-hidden="true"></div>';
   var MOBILE_HEADER =
     '<div class="chi-mobile-header">' +
-    '<button class="chi-sidebar__trigger" type="button" data-chi-sidebar-toggle aria-controls="chi-sidebar" aria-expanded="false" aria-label="開啟導覽選單" title="開啟導覽選單">☰</button>' +
+    '<button class="chi-sidebar__trigger chi-hamburger" type="button" data-chi-sidebar-toggle aria-controls="chi-sidebar" aria-expanded="false" aria-label="開啟導覽選單" title="開啟導覽選單"><i></i><i></i><i></i></button>' +
     '<span class="chi-header__name">Chi導航</span>' +
     '</div>';
   var host = document.getElementById('js-sidebar-shell');
