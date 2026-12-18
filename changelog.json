@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.295.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #9 from 47tsai/chore/remove-ai-copy",
+    "commit": "ce118beeeb371f7008991498407aa77f8f589405"
+  },
+  {
     "version": "3.0.294.1",
     "date": "2026-12-18",
     "type": "commit",
