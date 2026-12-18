@@ -45,6 +45,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
 .nav-item:hover{background:var(--nav-color-page-soft);color:var(--nav-color-text-strong)}
 /* 選中態：極淡底＋點綴色粗體。不要描邊框（像輸入框），也不要 inset 左線（被圓角切成月牙） */
 .nav-item.active{background:var(--chi-color-panel-muted);border-color:transparent;box-shadow:none;color:var(--chi-color-accent-tech);font-weight:800}
+/* components.css .chi-sidebar__nav a[aria-current] 特異性更高、帶 inset 左線，必須同級覆寫 */
+.chi-sidebar__nav a.nav-item.active{box-shadow:none;background:var(--chi-color-panel-muted);color:var(--chi-color-accent-tech)}
 .nav-item.active svg{color:var(--chi-color-accent)}
 .nav-divider{height:1px;background:var(--nav-color-border);margin:12px 5px}
 /* nav 站覆寫：.chi-main 恢復全幅，topbar 貼齊側邊欄與視窗頂、不留灰縫。
