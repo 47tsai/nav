@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.290.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #4 from 47tsai/fix/selected-state-style",
+    "commit": "3a467974c46daed23515a94c5d7ee96b482483cb"
+  },
+  {
     "version": "3.0.289.1",
     "date": "2026-12-18",
     "type": "commit",
