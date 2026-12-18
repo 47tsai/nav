@@ -43,8 +43,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
 .nav-item{display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 11px;border-radius:6px;border:1px solid transparent;color:var(--chi-color-text-muted);font-size:13px;font-weight:550;text-decoration:none;transition:background var(--nav-transition),color var(--nav-transition),box-shadow var(--nav-transition)}
 .nav-item svg{color:var(--nav-color-text-subtle)}
 .nav-item:hover{background:var(--nav-color-page-soft);color:var(--nav-color-text-strong)}
-/* 選中態：左側站色直線＋極淡底＋點綴色粗體，不用全寬描邊框（像輸入框） */
-.nav-item.active{background:var(--chi-color-panel-muted);border-color:transparent;box-shadow:inset 3px 0 0 var(--chi-color-brand);color:var(--chi-color-accent-tech);font-weight:800}
+/* 選中態：極淡底＋點綴色粗體。不要描邊框（像輸入框），也不要 inset 左線（被圓角切成月牙） */
+.nav-item.active{background:var(--chi-color-panel-muted);border-color:transparent;box-shadow:none;color:var(--chi-color-accent-tech);font-weight:800}
 .nav-item.active svg{color:var(--chi-color-accent)}
 .nav-divider{height:1px;background:var(--nav-color-border);margin:12px 5px}
 /* nav 站覆寫：.chi-main 恢復全幅，topbar 貼齊側邊欄與視窗頂、不留灰縫。
