@@ -1,6 +1,6 @@
 {
-  "version": "3.0.292.1",
+  "version": "3.0.293.1",
   "date": "2026-12-18",
   "type": "commit",
-  "message": "Merge pull request #6 from 47tsai/fix/sidebar-active-no-inset-bar"
+  "message": "Merge pull request #7 from 47tsai/fix/sidebar-active-override-components-inset"
 }

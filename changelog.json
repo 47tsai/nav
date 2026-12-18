@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.293.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #7 from 47tsai/fix/sidebar-active-override-components-inset",
+    "commit": "e9ea51c96e1cfef36b2227ed04299210d5f99c2a"
+  },
+  {
     "version": "3.0.292.1",
     "date": "2026-12-18",
     "type": "commit",
