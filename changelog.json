@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.289.1",
+    "date": "2026-12-18",
+    "type": "commit",
+    "message": "Merge pull request #3 from 47tsai/feat/chi-system-v2-pilot",
+    "commit": "6acbfc5b0f15567e05c3126b020abe7a6dfdf75d"
+  },
+  {
     "version": "3.0.288.1",
     "date": "2026-12-18",
     "type": "commit",

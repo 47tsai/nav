@@ -1,6 +1,6 @@
 {
-  "version": "3.0.288.1",
+  "version": "3.0.289.1",
   "date": "2026-12-18",
   "type": "commit",
-  "message": "Merge pull request #2 from 47tsai/fix/nav-token-client-id"
+  "message": "Merge pull request #3 from 47tsai/feat/chi-system-v2-pilot"
 }
