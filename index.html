@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Chi導航（nav.chi.qzz.io）— chi-system 遷移版
   - 共用件（tokens/components/theme/sidebar/tabs/dialog/icon）由 chi-system 釘版複製進
-    本站 chi-system/，來源 commit 47tsai/chi-system ea0627330fa4d0ed3f8c9509c90928b1bea7d328
+    本站 chi-system/，來源 commit 47tsai/chi-system 11cda90f35b8e7ce3bdce6791d365d6ccaaff341
     （v2.0.0 進階版：科技感骨幹、漢堡齊調定版、深淺 token；tag 未打，釘 commit）；
     程式與樣式一律用這份釘版複製，不得熱連結 chi-system main。
   - 例外只有 logo 圖檔：二進位檔走不了 push-files 快照，所以 nav-b/nav-w 兩張 PNG
@@ -29,15 +29,15 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/47tsai/chi-system/main/logo/nav-w.png">
 <title>Chi導航</title>
-<script src="chi-system/theme.js"></script>
-<script src="chi-system/sidebar.js" data-chi-sidebar-key="chi-nav-sidebar-collapsed"></script>
-<link rel="stylesheet" href="chi-system/tokens.css">
-<link rel="stylesheet" href="chi-system/components.css">
-<script src="chi-system/icon.js"></script>
-<link rel="stylesheet" href="css/nav.css">
-<link rel="stylesheet" href="css/card-tooltip.css">
-<script src="chi-system/tabs.js" defer></script>
-<script src="chi-system/dialog.js" defer></script>
+<script src="chi-system/theme.js?v=20261218b"></script>
+<script src="chi-system/sidebar.js?v=20261218b" data-chi-sidebar-key="chi-nav-sidebar-collapsed"></script>
+<link rel="stylesheet" href="chi-system/tokens.css?v=20261218b">
+<link rel="stylesheet" href="chi-system/components.css?v=20261218b">
+<script src="chi-system/icon.js?v=20261218b"></script>
+<link rel="stylesheet" href="css/nav.css?v=20261218b">
+<link rel="stylesheet" href="css/card-tooltip.css?v=20261218b">
+<script src="chi-system/tabs.js?v=20261218b" defer></script>
+<script src="chi-system/dialog.js?v=20261218b" defer></script>
 </head>
 <body>
 <div class="chi-shell">
@@ -46,7 +46,7 @@
   <div class="chi-content">
     <!-- 手機版標頭由 js/sidebar-shell.js 注入（三頁共用）；腳本須放在兩個 placeholder 之後、解析期同步執行 -->
     <div id="js-mobile-header"></div>
-    <script src="js/sidebar-shell.js"></script>
+    <script src="js/sidebar-shell.js?v=20261218b"></script>
     <main class="chi-main" id="home">
       <header class="topbar">
         <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL NAVIGATOR</div><h2>Chi<b>導航</b></h2></div><span class="hero-watermark" aria-hidden="true">C</span>
@@ -65,18 +65,18 @@
 </div>
 <div class="command-palette" id="command-palette" aria-hidden="true"><div class="command-backdrop" data-command-close></div><section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title"><div class="command-head"><span aria-hidden="true">⌕</span><span id="command-title" class="sr-only">搜尋網站與指令</span><input id="command-input" type="search" placeholder="輸入網站、分類或指令…" autocomplete="off" aria-label="快速搜尋"><button type="button" data-command-close aria-label="關閉">×</button></div><div class="command-hint" id="command-hint">↑ ↓ 選擇　·　Enter 開啟　·　Esc 關閉</div><div class="command-results" id="command-results"></div></section></div>
 <div class="toast" id="js-toast" role="status"><div class="toast-title"><span aria-hidden="true">✓</span><span>腳本已複製</span></div><div class="toast-desc">請到對應網頁開啟 Console 後貼上執行。</div></div>
-<script src="js/utils.js"></script>
-<script src="js/data.js"></script>
-<script src="js/storage.js"></script>
-<script src="js/update.js"></script>
-<script src="js/search.js"></script>
-<script src="js/sidebar-nav.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/render.js"></script>
-<script src="js/data/metadata.js"></script>
-<script src="js/app.js"></script>
-<script src="js/back-to-top.js"></script>
-<script src="js/card-tooltip.js"></script>
-<script src="js/bootstrap.js"></script>
+<script src="js/utils.js?v=20261218b"></script>
+<script src="js/data.js?v=20261218b"></script>
+<script src="js/storage.js?v=20261218b"></script>
+<script src="js/update.js?v=20261218b"></script>
+<script src="js/search.js?v=20261218b"></script>
+<script src="js/sidebar-nav.js?v=20261218b"></script>
+<script src="js/navigation.js?v=20261218b"></script>
+<script src="js/render.js?v=20261218b"></script>
+<script src="js/data/metadata.js?v=20261218b"></script>
+<script src="js/app.js?v=20261218b"></script>
+<script src="js/back-to-top.js?v=20261218b"></script>
+<script src="js/card-tooltip.js?v=20261218b"></script>
+<script src="js/bootstrap.js?v=20261218b"></script>
 </body>
 </html>
