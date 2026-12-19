@@ -1,6 +1,6 @@
 {
-  "version": "3.0.295.1",
-  "date": "2026-12-18",
+  "version": "3.0.296.1",
+  "date": "2026-12-19",
   "type": "commit",
-  "message": "Merge pull request #9 from 47tsai/chore/remove-ai-copy"
+  "message": "Admin: add site Muse"
 }

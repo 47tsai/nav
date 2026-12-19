@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.296.1",
+    "date": "2026-12-19",
+    "type": "commit",
+    "message": "Admin: add site Muse",
+    "commit": "50046132196de9bcc1b0a846def43891cdfeb271"
+  },
+  {
     "version": "3.0.295.1",
     "date": "2026-12-18",
     "type": "commit",
