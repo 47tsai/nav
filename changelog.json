@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.297.1",
+    "date": "2026-12-19",
+    "type": "commit",
+    "message": "Merge pull request #10 from 47tsai/fix/square-focus-buttons",
+    "commit": "d7513e58c44f6c081a4d46359fa8ed15ff1f0094"
+  },
+  {
     "version": "3.0.296.1",
     "date": "2026-12-19",
     "type": "commit",
