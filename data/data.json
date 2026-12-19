@@ -372,6 +372,12 @@
             "url": "https://www.doubao.com/chat/",
             "description": "AI 助手",
             "id": "nav_5ac6a4ca-b734-4d63-9909-d052452fb238"
+          },
+          {
+            "id": "nav_1f9b1aaa-a0a9-4389-a363-26a7d7469645",
+            "title": "Muse",
+            "url": "https://muse.ai/",
+            "description": "AI agent"
           }
         ]
       }
