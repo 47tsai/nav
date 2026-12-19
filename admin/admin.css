@@ -92,3 +92,10 @@ section[id]{scroll-margin-top:var(--chi-space-5)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* ---------- 方形缺口一致（同 css/nav.css 定案） ----------
+   搜尋／篩選外框方形，focus 由外框一層細框表示，
+   內層 input/select 不再自己畫 outline，避免雙層圓角框。 */
+.admin-search,.admin-filter,.admin-jump a,.admin-search kbd{border-radius:0}
+.admin-search:focus-within,.admin-filter:focus-within{border-color:var(--chi-color-accent);box-shadow:0 0 0 1px var(--chi-color-accent)}
+.admin-search .chi-input:focus,.admin-search .chi-input:focus-visible,.admin-filter .chi-select:focus,.admin-filter .chi-select:focus-visible{outline:none;box-shadow:none;border-color:transparent}

@@ -265,3 +265,17 @@ kbd{border-radius:5px;border-bottom-width:2px;background:var(--chi-color-panel-m
   .search-box input{font-size:16px} /* 防 iOS 聚焦自動縮放 */
   .hero-watermark{font-size:110px;right:6px}
 }
+
+/* ---------- 方形缺口一致（2026-12-19 齊定案：二選一不混搭） ----------
+   按鈕方形缺口切角，輸入框就跟著方形，不再圓角輸入框配切角按鈕；
+   focus 只留一層方形細框（border＋貼齊的 1px ring，無 offset 雙層框）。 */
+.chi-btn{border-radius:0;--chi-advanced-cut-corner:10px}
+.chi-input,.chi-select,.chi-textarea,.chi-search,.chi-kbd,kbd{border-radius:0}
+.chi-input:focus,.chi-select:focus,.chi-textarea:focus{border-color:var(--chi-color-accent);outline:none;box-shadow:0 0 0 1px var(--chi-color-accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--nav-color-focus);outline-offset:2px}
+.search-box{border-radius:0;box-shadow:none}
+.search-box:focus-within{border-color:var(--chi-color-accent);box-shadow:0 0 0 1px var(--chi-color-accent)}
+.search-box input:focus,.search-box input:focus-visible,.chi-search input:focus,.chi-search input:focus-visible{outline:none;box-shadow:none}
+.chi-search{box-shadow:none}
+.chi-search:focus-within{border-color:var(--chi-color-accent);outline:none;box-shadow:0 0 0 1px var(--chi-color-accent)}
+.favorite-btn,.app-retry,.command-head button,.theme-float button,.back-to-top,.command-trigger>span:first-child{border-radius:0;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
