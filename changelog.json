@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.298.1",
+    "date": "2026-12-19",
+    "type": "commit",
+    "message": "Merge pull request #11 from 47tsai/chore/sync-chi-system-pin",
+    "commit": "e02f9197da5783927d0296d4d110cfc12ed4cc68"
+  },
+  {
     "version": "3.0.297.1",
     "date": "2026-12-19",
     "type": "commit",
