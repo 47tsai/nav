@@ -1,6 +1,6 @@
 {
-  "version": "3.0.298.1",
-  "date": "2026-12-19",
+  "version": "3.0.299.1",
+  "date": "2026-12-27",
   "type": "commit",
-  "message": "Merge pull request #11 from 47tsai/chore/sync-chi-system-pin"
+  "message": "style(button): chi-system v2.1.0 按鈕小圓角 6px 同步，輸入框與選取態一致（齊 2026-12-27 定案 E）"
 }

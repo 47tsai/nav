@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.299.1",
+    "date": "2026-12-27",
+    "type": "commit",
+    "message": "style(button): chi-system v2.1.0 按鈕小圓角 6px 同步，輸入框與選取態一致（齊 2026-12-27 定案 E）",
+    "commit": "75adba63dd8ca2c75c5e6118aca1c70d1193caf2"
+  },
+  {
     "version": "3.0.298.1",
     "date": "2026-12-19",
     "type": "commit",
