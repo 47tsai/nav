@@ -1,6 +1,6 @@
 {
-  "version": "3.0.299.1",
+  "version": "3.0.300.1",
   "date": "2026-12-27",
   "type": "commit",
-  "message": "style(button): chi-system v2.1.0 按鈕小圓角 6px 同步，輸入框與選取態一致（齊 2026-12-27 定案 E）"
+  "message": "chore(ci): upgrade actions to v7"
 }
