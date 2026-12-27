@@ -1,5 +1,5 @@
 {
-  "version": "3.0.301.1",
+  "version": "3.0.302.1",
   "date": "2026-12-27",
   "type": "commit",
   "message": "chore(ci): upgrade actions to v7"
