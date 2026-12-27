@@ -86,7 +86,7 @@ kbd{padding:2px 5px;border:1px solid var(--chi-color-border-strong);border-radiu
 .home-block-tabs::-webkit-scrollbar,.category-subcategories::-webkit-scrollbar{display:none}
 .page-tab{flex:0 0 auto;padding:6px 12px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--chi-color-text-muted);font-size:12px;cursor:pointer;transition:all var(--nav-transition)}
 .page-tab:hover{background:var(--nav-color-page-soft);color:var(--nav-color-text-strong)}
-.page-tab.active{border-color:transparent;background:transparent;box-shadow:inset 0 -2px 0 var(--chi-color-brand);color:var(--chi-color-accent-tech);font-weight:800}
+.page-tab.active{border-color:var(--chi-color-brand);background:color-mix(in srgb,var(--chi-color-brand) 10%,transparent);color:var(--chi-color-accent-tech);font-weight:800}
 .home-block-body,.content-frame,.category-page-body{min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .card{position:relative;min-width:0;padding:0;border:1px solid var(--nav-color-border);border-radius:10px;background:var(--chi-color-surface);transition:transform var(--nav-transition),border-color var(--nav-transition),background var(--nav-transition),box-shadow var(--nav-transition)}
@@ -249,9 +249,8 @@ kbd{border-radius:5px;border-bottom-width:2px;background:var(--chi-color-panel-m
 .section-open:hover{color:var(--chi-color-accent-tech)}
 .home-block-tabs,.category-subcategories{border-bottom:none;gap:8px}
 .page-tab{border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:700}
-.page-tab{border-radius:0}
 .page-tab:hover{background:transparent;color:var(--chi-color-text-primary)}
-.page-tab.active{border-color:transparent;background:transparent;box-shadow:inset 0 -2px 0 var(--chi-color-brand);color:var(--chi-color-accent-tech)}
+.page-tab.active{border-color:var(--chi-color-brand);background:color-mix(in srgb,var(--chi-color-brand) 10%,transparent);color:var(--chi-color-accent-tech)}
 .card{border-radius:14px;background:var(--chi-color-panel);border-color:var(--chi-color-line)}
 .card:hover{border-color:var(--chi-color-brand);box-shadow:none}
 .card-logo-container{border-radius:11px;background:var(--chi-color-panel-muted);border-color:var(--chi-color-line)}
@@ -266,16 +265,15 @@ kbd{border-radius:5px;border-bottom-width:2px;background:var(--chi-color-panel-m
   .hero-watermark{font-size:110px;right:6px}
 }
 
-/* ---------- 方形缺口一致（2026-12-19 齊定案：二選一不混搭） ----------
-   按鈕方形缺口切角，輸入框就跟著方形，不再圓角輸入框配切角按鈕；
-   focus 只留一層方形細框（border＋貼齊的 1px ring，無 offset 雙層框）。 */
-.chi-btn{border-radius:0;--chi-advanced-cut-corner:10px}
-.chi-input,.chi-select,.chi-textarea,.chi-search,.chi-kbd,kbd{border-radius:0}
+/* ---------- 小圓角一致（2026-12-27 齊定案 E：按鈕小圓角 6px，全站一致） ----------
+   按鈕改小圓角（chi-system v2.1.0），輸入框跟著 6px，不混搭；
+   focus 只留一層細框（border＋貼齊的 1px ring，無 offset 雙層框）。 */
+.chi-input,.chi-select,.chi-textarea,.chi-search{border-radius:var(--chi-radius-sm)}
 .chi-input:focus,.chi-select:focus,.chi-textarea:focus{border-color:var(--chi-color-accent);outline:none;box-shadow:0 0 0 1px var(--chi-color-accent)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--nav-color-focus);outline-offset:2px}
-.search-box{border-radius:0;box-shadow:none}
+.search-box{border-radius:var(--chi-radius-sm);box-shadow:none}
 .search-box:focus-within{border-color:var(--chi-color-accent);box-shadow:0 0 0 1px var(--chi-color-accent)}
 .search-box input:focus,.search-box input:focus-visible,.chi-search input:focus,.chi-search input:focus-visible{outline:none;box-shadow:none}
 .chi-search{box-shadow:none}
 .chi-search:focus-within{border-color:var(--chi-color-accent);outline:none;box-shadow:0 0 0 1px var(--chi-color-accent)}
-.favorite-btn,.app-retry,.command-head button,.theme-float button,.back-to-top,.command-trigger>span:first-child{border-radius:0;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+.favorite-btn,.app-retry,.command-head button,.theme-float button,.back-to-top,.command-trigger>span:first-child{border-radius:var(--chi-radius-sm)}
