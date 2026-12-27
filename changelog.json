@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.301.1",
+    "date": "2026-12-27",
+    "type": "commit",
+    "message": "chore(ci): upgrade actions to v7",
+    "commit": "01ec15a0aef0d9fbca4c2993c6e6295286008790"
+  },
+  {
     "version": "3.0.300.1",
     "date": "2026-12-27",
     "type": "commit",
