@@ -18,6 +18,31 @@
  * - showFavorites: 有收藏時才顯示「我的收藏」。主站看 favorites.size，admin 直接
  *   讀 localStorage 的 chi-nav-favorites。
  */
+/* 分類圖示色（2026-12-29 去 AI 味）：保留原圖示形狀只上色，依分類名對色，
+   新分類沒對到就照順序輪替色盤，不會變回全灰。 */
+var NAV_CAT_COLORS = {
+  '常用': 'red', '我的收藏': 'amber', '最近使用': 'slate',
+  '工具': 'orange', 'AI': 'purple', '開發與服務': 'ink', '開發': 'ink',
+  '娛樂': 'pink', '遊戲': 'green', '社群': 'blue', '購物': 'rose',
+  '資料與參考': 'brown'
+};
+var NAV_CAT_PALETTE = ['orange', 'purple', 'pink', 'green', 'blue', 'rose', 'brown', 'slate'];
+function navCatColor(name, i) {
+  return NAV_CAT_COLORS[name] || NAV_CAT_PALETTE[(i || 0) % NAV_CAT_PALETTE.length];
+}
+/* 分類實際總數：子分類連結以正規化網址去重後計數（同主站 uniq/key 的口徑，
+   這裡自帶一份，因為 admin/bookmarks 沒載 utils.js）。 */
+function navGroupCount(section) {
+  var seen = {};
+  var n = 0;
+  (section.list || []).forEach(function (g) {
+    (g.links || []).forEach(function (l) {
+      var u = String((l && l.url) || '').trim().toLowerCase().replace(/\/$/, '');
+      if (u && !seen[u]) { seen[u] = 1; n++; }
+    });
+  });
+  return n;
+}
 function sidebarGroups(data) {
   return (Array.isArray(data) ? data : [])
     .filter(function (s) { return s && s.taxonomy && Array.isArray(s.list) && s.list.length; })
@@ -25,7 +50,8 @@ function sidebarGroups(data) {
       return {
         id: 'group-' + i,
         name: s.taxonomy,
-        icon: String(s.icon || 'fa-solid fa-layer-group').replace(/^fas\s+/, 'fa-solid ')
+        icon: String(s.icon || 'fa-solid fa-layer-group').replace(/^fas\s+/, 'fa-solid '),
+        count: navGroupCount(s)
       };
     });
 }
@@ -49,17 +75,22 @@ function renderSidebarNav(opts) {
       (extra && extra.ariaLabel ? ' aria-label="' + esc(extra.ariaLabel) + '"' : '') +
       ' title="' + esc(label) + '"' + (active ? ' aria-current="page"' : '') + '>' +
       '<span class="chi-sidebar__icon">' + ChiIcon.icon(icon) + '</span>' +
-      '<span class="chi-sidebar__label">' + esc(label) + '</span></a>';
+      '<span class="chi-sidebar__label">' + esc(label) + '</span>' +
+      (extra && typeof extra.count === 'number'
+        ? '<span class="nav-count" aria-label="' + extra.count + ' 個網站">' + extra.count + '</span>' : '') +
+      '</a>';
   };
   var html = '';
   if (o.showFavorites) {
-    html += link(prefix + '#favorites', '我的收藏', 'fa-solid fa-star', 'quick-nav', { id: 'favorites', dataQuick: 'favorites' });
+    html += link(prefix + '#favorites', '我的收藏', 'fa-solid fa-star', 'quick-nav nav-cat-amber', { id: 'favorites', dataQuick: 'favorites' });
   }
-  html += link(prefix + '#recommendations', '常用', 'fa-solid fa-bolt', 'quick-nav', { id: 'recommendations', dataQuick: 'recommendations' });
-  html += link(prefix + '#recent', '最近使用', 'fa-solid fa-clock-rotate-left', 'quick-nav', { id: 'recent', dataQuick: 'recent' });
+  html += link(prefix + '#recommendations', '常用', 'fa-solid fa-bolt', 'quick-nav nav-cat-red', { id: 'recommendations', dataQuick: 'recommendations', count: (typeof o.recommendationsCount === 'number' ? o.recommendationsCount : undefined) });
+  html += link(prefix + '#recent', '最近使用', 'fa-solid fa-clock-rotate-left', 'quick-nav nav-cat-slate', { id: 'recent', dataQuick: 'recent' });
   html += '<div class="nav-divider"></div>';
-  html += groups.map(function (g) {
-    return link(prefix + '#category-' + g.id, g.name, g.icon, 'section-nav', { id: g.id, dataGroupNav: g.id });
+  html += groups.map(function (g, i) {
+    return link(prefix + '#category-' + g.id, g.name, g.icon,
+      'section-nav nav-cat-' + navCatColor(g.name, i),
+      { id: g.id, dataGroupNav: g.id, count: (typeof g.count === 'number' ? g.count : undefined) });
   }).join('');
   html += link('/admin/', 'Admin', 'fa-solid fa-shield-halved', 'sidebar-admin-link', { id: 'admin', ariaLabel: '開啟管理後台' });
   return html;

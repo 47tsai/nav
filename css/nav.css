@@ -277,3 +277,69 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .chi-search{box-shadow:none}
 .chi-search:focus-within{border-color:var(--chi-color-accent);outline:none;box-shadow:0 0 0 1px var(--chi-color-accent)}
 .favorite-btn,.app-retry,.command-head button,.theme-float button,.back-to-top,.command-trigger>span:first-child{border-radius:var(--chi-radius-sm)}
+
+/* ===== 去 AI 味（2026-12-29，齊看過示範頁後定案套用）=====
+   照 FinTrack 演示的方法：拿掉英文大寫標籤（index.html 已移除 PERSONAL
+   NAVIGATOR／YOUR SPACE／副標與浮水印）、標題縮小、密度收緊、圓角收斂、
+   分類圖示上色＋實際計數、卡片去描述改類別標籤。結構與功能不動；
+   側欄選取態維持極淡底＋左側站色直線，按鈕維持 6px 小圓角定案。 */
+.topbar{padding:26px clamp(24px,4.3vw,66px) 20px;align-items:center}
+.page-intro h2{margin:0;font-size:clamp(24px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.search-box{height:44px}
+.content-wrap{padding-top:20px}
+.launcher-page,.home-block,.quick-page{margin-bottom:26px}
+.launcher-page-head{margin-bottom:10px}
+.launcher-page-head h2{font-size:16px;font-weight:800;gap:8px}
+.launcher-page-head h2 svg{width:18px;height:18px;padding:0;border:none;background:transparent;color:var(--nav-cat,var(--chi-color-accent))}
+.section-count{color:var(--nav-color-text-subtle);font-size:12px;font-weight:600}
+.section-open{color:var(--chi-color-accent-tech);font-size:12.5px;font-weight:700;padding:4px 0}
+.section-open svg{width:12px;height:12px;vertical-align:-1px}
+/* 子分類改分段控制：灰底軌道＋選中白片，不再是描邊藥丸列 */
+.home-block-tabs,.category-subcategories{display:inline-flex;max-width:100%;gap:2px;margin-bottom:12px;padding:3px;border-radius:8px;background:var(--chi-color-panel-muted)}
+.page-tab{border-radius:6px;padding:6px 12px;font-weight:600}
+.page-tab:hover{background:transparent}
+.page-tab.active{border-color:transparent;background:var(--chi-color-surface);color:var(--nav-color-text-strong);box-shadow:0 1px 3px rgb(23 36 42 / 10%)}
+.grid{gap:8px}
+.card{border-radius:10px;border-color:color-mix(in srgb,var(--chi-color-line) 72%,var(--nav-color-text-subtle));box-shadow:0 1px 3px rgb(23 36 42 / 6%)}
+.card:hover{border-color:var(--chi-color-brand);box-shadow:0 2px 8px rgb(23 36 42 / 10%)}
+.card-link,.copy-action{min-height:64px;padding:10px 36px 10px 12px}
+.card-main{gap:10px;min-height:44px}
+.card-logo-container{flex-basis:36px;width:36px;height:36px;border:none;border-radius:8px;background:transparent}
+.card-logo{width:26px;height:26px}
+.card-content{gap:2px}
+.card-tag{color:var(--nav-color-text-subtle);font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+.card-title{font-size:14.5px;line-height:1.4}
+.card-domain{color:var(--nav-color-text-subtle);font-size:11px;line-height:1.4}
+html[data-chi-theme="dark"] .card{box-shadow:0 1px 3px rgb(0 0 0 / 25%)}
+/* 側欄：圖示上色（形狀不變）、分類計數膠囊、列高收緊 */
+.nav-item{position:relative;min-height:38px;padding:7px 10px;gap:10px}
+.nav-item svg{color:var(--nav-cat,var(--nav-color-text-subtle))}
+.nav-item.active svg{color:var(--nav-cat,var(--chi-color-accent))}
+.nav-item.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--chi-color-brand)}
+.nav-count{margin-left:auto;flex:none;padding:1px 7px;border-radius:999px;background:var(--chi-color-panel-muted);color:var(--chi-color-text-muted);font-size:11px;font-weight:600;line-height:1.6}
+.nav-item.active .nav-count{background:var(--chi-color-surface)}
+.nav-cat-red{--nav-cat:#e5484d}.nav-cat-orange{--nav-cat:#e07b00}.nav-cat-purple{--nav-cat:#7c5cd6}
+.nav-cat-ink{--nav-cat:#3a4149}.nav-cat-pink{--nav-cat:#d63384}.nav-cat-green{--nav-cat:#1e9e62}
+.nav-cat-blue{--nav-cat:#2f6fed}.nav-cat-rose{--nav-cat:#d6455b}.nav-cat-brown{--nav-cat:#9a6a3a}
+.nav-cat-amber{--nav-cat:#e5a100}.nav-cat-slate{--nav-cat:#6b7a86}
+html[data-chi-theme="dark"] .nav-cat-ink{--nav-cat:#e8eaf1}
+html[data-chi-theme="dark"] .nav-cat-orange{--nav-cat:#f59e0b}
+html[data-chi-theme="dark"] .nav-cat-purple{--nav-cat:#a78bfa}
+html[data-chi-theme="dark"] .nav-cat-pink{--nav-cat:#f472b6}
+html[data-chi-theme="dark"] .nav-cat-green{--nav-cat:#34d399}
+html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
+/* Admin 改描邊小圓角（padding 與其他連結相同，只加框） */
+.sidebar-admin-link{border:1px solid var(--nav-color-border);border-radius:6px;margin-top:8px}
+.sidebar-admin-link:hover{border-color:var(--chi-color-brand)}
+/* 圖示列（平板／桌面收合）藏計數膠囊，跟 label 一起收 */
+@media (min-width:768px) and (max-width:1023px){.chi-sidebar__nav .nav-count{display:none}}
+@media (min-width:1024px){html[data-chi-sidebar-collapsed] .chi-sidebar__nav .nav-count{display:none}}
+@media(max-width:767px){
+  .topbar{padding:16px 20px 18px;gap:14px}
+  .page-intro h2{font-size:24px}
+  .content-wrap{padding:16px 20px 30px}
+  .card-link,.copy-action{min-height:62px;padding:9px 34px 9px 10px}
+  .card-logo-container{flex-basis:34px;width:34px;height:34px}
+  .card-logo{width:24px;height:24px}
+  .card-title{font-size:14px}
+}
