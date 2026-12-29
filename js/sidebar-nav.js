@@ -56,6 +56,14 @@ function sidebarGroups(data) {
     });
 }
 
+/* 計數數字滾動（chi-system v2.2.0 ChiNumber）：有載 motion.js 就逐位欄位，
+   沒載的頁面退回純數字，計數口徑不變。 */
+function navCountHtml(count) {
+  if (typeof window !== 'undefined' && window.ChiNumber) {
+    return window.ChiNumber.html(count, { label: count + ' 個網站' });
+  }
+  return String(count);
+}
 function renderSidebarNav(opts) {
   var o = opts || {};
   var groups = o.groups || [];
@@ -77,7 +85,7 @@ function renderSidebarNav(opts) {
       '<span class="chi-sidebar__icon">' + ChiIcon.icon(icon) + '</span>' +
       '<span class="chi-sidebar__label">' + esc(label) + '</span>' +
       (extra && typeof extra.count === 'number'
-        ? '<span class="nav-count" aria-label="' + extra.count + ' 個網站">' + extra.count + '</span>' : '') +
+        ? '<span class="nav-count">' + navCountHtml(extra.count) + '</span>' : '') +
       '</a>';
   };
   var html = '';

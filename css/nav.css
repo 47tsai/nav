@@ -343,3 +343,17 @@ html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
   .card-logo{width:24px;height:24px}
   .card-title{font-size:14px}
 }
+
+/* ===== 動效試點（2026-12-29，chi-system v2.2.0 SPEC §6C）=====
+   數字滾動在計數膠囊／分類計數／搜尋結果數；側欄讓位由 components.css
+   的 width transition 負責；分段控制與本站按鈕套 ease-spring 回彈。 */
+.nav-count .chi-number,.section-count .chi-number{vertical-align:-0.12em}
+.search-count-num .chi-number{vertical-align:-0.12em;font-weight:700;color:var(--nav-color-text-strong)}
+.page-tab{transition:background-color var(--chi-motion-duration-base) var(--chi-motion-ease-out),color var(--chi-motion-duration-base) var(--chi-motion-ease-out),transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring)}
+.page-tab:active{transform:scale(0.97)}
+.command-trigger,.section-open,.search-clear{transition:transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring)}
+.command-trigger:active,.section-open:active,.search-clear:active{transform:scale(0.95)}
+@media (prefers-reduced-motion: reduce){
+  .page-tab,.command-trigger,.section-open,.search-clear{transition:none}
+  .page-tab:active,.command-trigger:active,.section-open:active,.search-clear:active{transform:none}
+}
