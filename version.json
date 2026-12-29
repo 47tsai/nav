@@ -1,6 +1,6 @@
 {
-  "version": "3.0.304.1",
+  "version": "3.0.305.1",
   "date": "2026-12-29",
   "type": "commit",
-  "message": "feat(motion): 套 chi-system v2.2.0 動效試點 — 計數滾動、側欄讓位、分段回彈"
+  "message": "fix(motion): 同步 chi-system 7d7b85f 側欄對比修正"
 }

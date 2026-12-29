@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.305.1",
+    "date": "2026-12-29",
+    "type": "commit",
+    "message": "fix(motion): 同步 chi-system 7d7b85f 側欄對比修正",
+    "commit": "9ebdf59754049c7d774285b98eaabcbf8a83321c"
+  },
+  {
     "version": "3.0.304.1",
     "date": "2026-12-29",
     "type": "commit",
