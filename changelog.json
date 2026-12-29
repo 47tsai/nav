@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.303.1",
+    "date": "2026-12-29",
+    "type": "commit",
+    "message": "style: 去 AI 味 — 拿掉英文標籤、分類計數與彩色圖示、密度收緊",
+    "commit": "57e4cc7998f33c7e60d5ae43bcb79fa134d73c75"
+  },
+  {
     "version": "3.0.302.1",
     "date": "2026-12-27",
     "type": "commit",
