@@ -1,6 +1,6 @@
 {
-  "version": "3.0.303.1",
+  "version": "3.0.304.1",
   "date": "2026-12-29",
   "type": "commit",
-  "message": "style: 去 AI 味 — 拿掉英文標籤、分類計數與彩色圖示、密度收緊"
+  "message": "feat(motion): 套 chi-system v2.2.0 動效試點 — 計數滾動、側欄讓位、分段回彈"
 }

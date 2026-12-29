@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.304.1",
+    "date": "2026-12-29",
+    "type": "commit",
+    "message": "feat(motion): 套 chi-system v2.2.0 動效試點 — 計數滾動、側欄讓位、分段回彈",
+    "commit": "b8b370b304e26b0e855b5383f8223d7bf5a7ff87"
+  },
+  {
     "version": "3.0.303.1",
     "date": "2026-12-29",
     "type": "commit",
