@@ -27,6 +27,10 @@ function escapeHtml(value) {
   }[char]));
 }
 
+function domainOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+}
+
 function render() {
   const query = search.value.trim().toLowerCase();
   const visible = bookmarks.filter(item =>
@@ -40,8 +44,9 @@ function render() {
           ${ChiIcon.icon(item.icon, { className: 'card-logo' })}
         </div>
         <div class="card-content">
+          <div class="card-tag">${escapeHtml(item.description)}</div>
           <div class="card-title">${escapeHtml(item.title)}</div>
-          <div class="card-desc">${escapeHtml(item.description)}</div>
+          <div class="card-domain">${escapeHtml(domainOf(item.url))}</div>
         </div>
       </div>
     </a>
@@ -81,7 +86,7 @@ render();
   fetch("../data/data.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("data.json HTTP " + r.status); return r.json(); })
     .then(function (data) {
-      menu.innerHTML = renderSidebarNav({ groups: sidebarGroups(data), activeId: null, prefix: "/", showFavorites: showFavorites });
+      menu.innerHTML = renderSidebarNav({ groups: sidebarGroups(data), activeId: null, prefix: "/", showFavorites: showFavorites, recommendationsCount: navRecommendationsCount(data) });
     })
     .catch(function (err) { console.warn("bookmarks sidebar failed:", err); });
 })();

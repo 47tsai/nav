@@ -30,7 +30,7 @@
 <script src="../chi-system/icon.js?v=20261218b"></script>
 <script src="../chi-system/motion.js?v=20261229b"></script>
 <link rel="stylesheet" href="../css/nav.css?v=20261229b">
-<link rel="stylesheet" href="admin.css?v=20261219a">
+<link rel="stylesheet" href="admin.css?v=20261229c">
 </head>
 <body>
 <div class="chi-shell">
@@ -42,7 +42,7 @@
     <script src="../js/sidebar-shell.js?v=20261218b"></script>
     <main class="chi-main" id="admin-main">
       <header class="topbar">
-        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL NAVIGATOR</div><h2>管理中心</h2></div>
+        <div class="page-intro"><h2>管理中心</h2></div>
         <div class="topbar-tools">
           <span class="auth-status" id="auth-status" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot status-dot--muted"></span>尚未登入</span>
           <div class="auth-actions">
@@ -52,7 +52,6 @@
         </div>
       </header>
       <div class="content-wrap">
-        <div class="section-overline"><span>ADMIN</span><span class="section-rule"></span><span class="section-note">SITES &amp; CONTENT</span></div>
         <nav class="admin-jump" aria-label="管理區段">
           <a href="#overview" aria-current="page">總覽</a>
           <a href="#sites">網站清單</a>
@@ -65,7 +64,7 @@
           <article class="chi-card admin-stat"><span class="admin-stat__label">資料狀態</span><strong class="admin-stat__value admin-stat__value--state" id="stat-status">讀取中</strong><span class="admin-stat__note" id="stat-updated">正在取得最新資料</span></article>
         </section>
         <section class="admin-section" id="sites">
-          <div class="section-heading"><div><p class="eyebrow">CONTENT</p><h2>網站清單</h2></div><span class="result-count" id="result-count">0 筆</span></div>
+          <div class="section-heading"><div><h2>網站清單</h2></div><span class="result-count" id="result-count">0 筆</span></div>
           <div class="toolbar">
             <label class="admin-search"><span aria-hidden="true">⌕</span><input class="chi-input" id="site-search" type="search" placeholder="搜尋名稱、網址、描述…" autocomplete="off"><kbd>/</kbd></label>
             <label class="admin-filter"><span>分類</span><span class="chi-select-wrap"><select class="chi-select" id="category-filter"><option value="">全部分類</option></select><span class="chi-icon" aria-hidden="true">⌄</span></span></label>
@@ -75,7 +74,7 @@
           <div class="chi-state" id="empty-state" hidden><h3 class="chi-state__title">沒有符合條件的網站</h3><p class="chi-state__desc">試試其他關鍵字或切換分類。</p></div>
         </section>
         <section class="admin-section add-section" id="add-site">
-          <div class="section-heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h2 id="form-heading">新增網站</h2><p class="section-description">提交後會建立 GitHub Commit。</p></div><span class="chi-badge chi-badge--warning" id="write-notice">後端尚未連線</span></div>
+          <div class="section-heading"><div><h2 id="form-heading">新增網站</h2><p class="section-description">提交後會建立 GitHub Commit。</p></div><span class="chi-badge chi-badge--warning" id="write-notice">後端尚未連線</span></div>
           <form id="add-form" class="chi-card admin-form">
             <div class="admin-form-grid">
               <label class="chi-field"><span class="chi-field__label">網站名稱 <b>*</b></span><input class="chi-input" name="title" required maxlength="80" placeholder="例如：Speedtest"></label>
@@ -93,7 +92,7 @@
   </div>
 </div>
 <script src="auth-config.js?v=20261218b"></script>
-<script src="../js/sidebar-nav.js?v=20261229b"></script>
-<script src="admin.js?v=20261218b"></script>
+<script src="../js/sidebar-nav.js?v=20261229c"></script>
+<script src="admin.js?v=20261229c"></script>
 </body>
 </html>

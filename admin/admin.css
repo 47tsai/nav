@@ -15,11 +15,15 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--chi-space-5)}
 section[id]{scroll-margin-top:var(--chi-space-5)}
 
 /* ---------- 內容區錨點列（.admin-jump）：總覽／網站清單／新增網站跳轉用，
-   放在 topbar 下方、總覽數字區上方。側邊欄不再有這三個連結，樣式只用 chi Token。 ---------- */
-.admin-jump{display:flex;gap:var(--chi-space-2);flex-wrap:wrap;margin-bottom:var(--chi-space-5)}
-.admin-jump a{display:inline-flex;align-items:center;min-height:var(--chi-size-control-compact);padding:var(--chi-space-2) var(--chi-space-4);border:var(--chi-base-border-default-width) solid var(--chi-color-border-strong);border-radius:var(--chi-radius-md);color:var(--chi-color-text-secondary);font-size:var(--chi-font-size-caption);font-weight:var(--chi-font-weight-label);text-decoration:none}
-.admin-jump a:hover{background:var(--chi-color-surface-sunken);color:var(--chi-color-text-primary)}
-.admin-jump a[aria-current="page"]{border-color:var(--nav-color-accent-border);background:var(--nav-color-accent-soft);color:var(--chi-color-accent-hover);font-weight:700}
+   放在 topbar 下方、總覽數字區上方。去 AI 味（2026-12-29）比照主站子分類
+   分段控制：灰底軌道＋選中白片、6px 小圓角、ease-spring 回彈，
+   不再是描邊連結列。側邊欄不再有這三個連結。 ---------- */
+.admin-jump{display:inline-flex;max-width:100%;gap:2px;flex-wrap:wrap;margin-bottom:var(--chi-space-5);padding:3px;border-radius:8px;background:var(--chi-color-panel-muted)}
+.admin-jump a{display:inline-flex;align-items:center;min-height:var(--chi-size-control-compact);padding:6px 12px;border:1px solid transparent;border-radius:var(--chi-radius-sm);color:var(--chi-color-text-muted);font-size:12px;font-weight:600;text-decoration:none;transition:background-color var(--chi-motion-duration-base) var(--chi-motion-ease-out),color var(--chi-motion-duration-base) var(--chi-motion-ease-out),transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring)}
+.admin-jump a:hover{color:var(--chi-color-text-primary)}
+.admin-jump a:active{transform:scale(0.97)}
+.admin-jump a[aria-current="page"]{background:var(--chi-color-surface);color:var(--nav-color-text-strong);font-weight:700;box-shadow:0 1px 3px rgb(23 36 42 / 10%)}
+@media (prefers-reduced-motion:reduce){.admin-jump a{transition:none}.admin-jump a:active{transform:none}}
 
 /* ---------- .topbar 右側登入區（.topbar / .page-intro 本身在 css/nav.css） ---------- */
 .topbar-tools .auth-status{display:flex;align-items:center;justify-content:flex-end;gap:var(--chi-space-2);color:var(--chi-color-text-muted);font-size:var(--chi-font-size-caption);white-space:nowrap}
@@ -33,6 +37,9 @@ section[id]{scroll-margin-top:var(--chi-space-5)}
 .admin-stat__value{display:block;margin-top:var(--chi-space-2);color:var(--chi-color-text-primary);font-size:28px;line-height:1.2;font-weight:var(--chi-font-weight-display);letter-spacing:-.04em}
 .admin-stat__value--state{font-size:18px;letter-spacing:0}
 .admin-stat__note{display:block;margin-top:var(--chi-space-2);color:var(--chi-color-text-muted);font-size:var(--chi-font-size-caption)}
+/* 去 AI 味圓角收斂（SPEC §6B）：統計卡／表單卡 10px，不用 .chi-card 預設 14px */
+.admin-stats .chi-card,.admin-form{border-radius:var(--chi-radius-md)}
+.admin-stat__value .chi-number,.result-count .chi-number{vertical-align:-0.12em}
 
 /* ---------- 區塊標題／工具列 ---------- */
 .admin-section{margin-bottom:var(--chi-space-6)}
@@ -96,6 +103,6 @@ section[id]{scroll-margin-top:var(--chi-space-5)}
 /* ---------- 小圓角一致（同 css/nav.css 2026-12-27 定案 E） ----------
    搜尋／篩選外框小圓角 6px，focus 由外框一層細框表示，
    內層 input/select 不再自己畫 outline，避免雙層圓角框。 */
-.admin-search,.admin-filter,.admin-jump a{border-radius:var(--chi-radius-sm)}
+.admin-search,.admin-filter{border-radius:var(--chi-radius-sm)}
 .admin-search:focus-within,.admin-filter:focus-within{border-color:var(--chi-color-accent);box-shadow:0 0 0 1px var(--chi-color-accent)}
 .admin-search .chi-input:focus,.admin-search .chi-input:focus-visible,.admin-filter .chi-select:focus,.admin-filter .chi-select:focus-visible{outline:none;box-shadow:none;border-color:transparent}

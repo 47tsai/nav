@@ -43,6 +43,35 @@ function navGroupCount(section) {
   });
   return n;
 }
+/* 「常用」計數：常用推薦實際連結，正規化網址去重（同主站 uniq/key 口徑：
+   去 hash 與追蹤參數、參數排序、去尾斜線），admin/bookmarks 共用。 */
+function navRecommendationsCount(data) {
+  var section = (Array.isArray(data) ? data : []).find(function (s) { return s && s.taxonomy === '常用推薦'; });
+  if (!section) return 0;
+  var links = Array.isArray(section.links) ? section.links
+    : (section.list || []).flatMap(function (g) { return g.links || []; });
+  var seen = {}, n = 0;
+  links.forEach(function (l) {
+    var raw = String((l && l.url) || '').trim();
+    if (!raw) return;
+    var u;
+    try {
+      var x = new URL(raw);
+      x.hash = '';
+      x.hostname = x.hostname.toLowerCase();
+      x.pathname = x.pathname.replace(/\/{2,}/g, '/').replace(/\/$/, '') || '/';
+      Array.from(x.searchParams.keys()).forEach(function (k) {
+        if (/^(utm_[a-z0-9_]+|fbclid|gclid|dclid|msclkid|_gl|mc_cid|mc_eid)$/i.test(k)) x.searchParams.delete(k);
+      });
+      var params = Array.from(x.searchParams.entries()).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      x.search = '';
+      params.forEach(function (p) { x.searchParams.append(p[0], p[1]); });
+      u = x.toString();
+    } catch (e) { u = raw.toLowerCase(); }
+    if (!seen[u]) { seen[u] = 1; n++; }
+  });
+  return n;
+}
 function sidebarGroups(data) {
   return (Array.isArray(data) ? data : [])
     .filter(function (s) { return s && s.taxonomy && Array.isArray(s.list) && s.list.length; })
