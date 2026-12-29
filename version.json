@@ -1,6 +1,6 @@
 {
-  "version": "3.0.305.1",
+  "version": "3.0.306.1",
   "date": "2026-12-29",
   "type": "commit",
-  "message": "fix(motion): 同步 chi-system 7d7b85f 側欄對比修正"
+  "message": "feat(deai): 管理中心 admin＋bookmarks 去 AI 化 — 移除英文標籤、統計 ChiNumber、常用計數、分段控制、書籤小標籤"
 }

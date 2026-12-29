@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.306.1",
+    "date": "2026-12-29",
+    "type": "commit",
+    "message": "feat(deai): 管理中心 admin＋bookmarks 去 AI 化 — 移除英文標籤、統計 ChiNumber、常用計數、分段控制、書籤小標籤",
+    "commit": "496bdd932411166b85c6412a81a7fd5d77dd6648"
+  },
+  {
     "version": "3.0.305.1",
     "date": "2026-12-29",
     "type": "commit",
