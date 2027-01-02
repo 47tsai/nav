@@ -467,6 +467,8 @@ test("check-links classifies dead, blocked and ok links separately", async () =>
     { id: "nav_dead", title: "Dead", url: "https://dead.example.com", description: "" },
     { id: "nav_blocked", title: "Blocked", url: "https://blocked.example.com", description: "" },
     { id: "nav_head405", title: "Head405", url: "https://head405.example.com", description: "" },
+    { id: "nav_head404ok", title: "Head404Ok", url: "https://head404ok.example.com", description: "" },
+    { id: "nav_head404dead", title: "Head404Dead", url: "https://head404dead.example.com", description: "" },
     { id: "nav_down", title: "Down", url: "https://down.example.com", description: "" }
   ] }] }];
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
@@ -488,6 +490,12 @@ test("check-links classifies dead, blocked and ok links separately", async () =>
     if (url.startsWith("https://head405.example.com")) {
       return new Response(null, { status: init.method === "HEAD" ? 405 : 200 });
     }
+    if (url.startsWith("https://head404ok.example.com")) {
+      return new Response(null, { status: init.method === "HEAD" ? 404 : 200 });
+    }
+    if (url.startsWith("https://head404dead.example.com")) {
+      return new Response(null, { status: 404 });
+    }
     throw new TypeError("fetch failed");
   }, async () => {
     const response = await worker.fetch(new Request("https://api.test/api/admin/check-links", {
@@ -501,13 +509,17 @@ test("check-links classifies dead, blocked and ok links separately", async () =>
     }), env);
     assert.equal(response.status, 200);
     const body = await response.json();
-    assert.equal(body.total, 5);
+    assert.equal(body.total, 7);
     const byId = Object.fromEntries(body.results.map(r => [r.id, r]));
     assert.equal(byId.nav_ok.state, "ok");
     assert.equal(byId.nav_dead.state, "dead");
     assert.equal(byId.nav_dead.status, 404);
     assert.equal(byId.nav_blocked.state, "blocked");
     assert.equal(byId.nav_head405.state, "ok");
+    assert.equal(byId.nav_head404ok.state, "ok");
+    assert.equal(byId.nav_head404ok.status, 200);
+    assert.equal(byId.nav_head404dead.state, "dead");
+    assert.equal(byId.nav_head404dead.status, 404);
     assert.equal(byId.nav_down.state, "unreachable");
     assert.equal(byId.nav_down.status, null);
   });

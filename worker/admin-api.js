@@ -31,7 +31,8 @@ async function checkOneLink(link){
  };
  try{
   let result=await attempt("HEAD");
-  if(result.status===405||result.status===501)result=await attempt("GET");
+  /* 有些站 HEAD 回 404/410 但 GET 正常（如 sms.chi.qzz.io），404/410 也改 GET 重試一次，GET 結果才算數。 */
+  if([404,405,410,501].includes(result.status))result=await attempt("GET");
   return{...link,status:result.status,state:classifyStatus(result.status),ms:Date.now()-started,...(result.finalUrl!==link.url?{finalUrl:result.finalUrl}:{})};
  }catch(error){
   const timedOut=error?.name==="TimeoutError"||error?.name==="AbortError";
