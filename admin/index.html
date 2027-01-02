@@ -30,7 +30,7 @@
 <script src="../chi-system/icon.js?v=20261218b"></script>
 <script src="../chi-system/motion.js?v=20261229b"></script>
 <link rel="stylesheet" href="../css/nav.css?v=20261229b">
-<link rel="stylesheet" href="admin.css?v=20261229c">
+<link rel="stylesheet" href="admin.css?v=20270102">
 </head>
 <body>
 <div class="chi-shell">
@@ -56,6 +56,7 @@
           <a href="#overview" aria-current="page">總覽</a>
           <a href="#sites">網站清單</a>
           <a href="#add-site">新增網站</a>
+          <a href="#link-check">死鏈檢測</a>
         </nav>
         <section class="admin-stats" id="overview" aria-label="資料摘要">
           <article class="chi-card admin-stat"><span class="admin-stat__label">網站總數</span><strong class="admin-stat__value" id="stat-sites">--</strong></article>
@@ -86,6 +87,12 @@
             <div class="form-footer"><p id="form-status" role="status">目前為唯讀模式，登入並連線後才能寫入。</p><div class="form-actions"><button class="chi-btn chi-btn--ghost" type="button" id="cancel-edit" hidden>取消編輯</button><button class="chi-btn chi-btn--primary" type="submit" disabled>登入並連線後可寫入</button></div></div>
           </form>
         </section>
+        <section class="admin-section" id="link-check">
+          <div class="section-heading"><div><h2>死鏈檢測</h2><p class="section-description">逐批檢測全部連結，只標示結果，不會自動刪除或修改資料。403 等擋爬蟲狀態會與真死鏈分開列。</p></div><button class="chi-btn chi-btn--secondary" id="check-links" type="button" data-write-action disabled>開始檢測</button></div>
+          <p class="link-check-status" id="link-check-status" role="status">登入後可檢測。</p>
+          <div class="link-check-progress" id="link-check-progress" hidden><span id="link-check-bar"></span></div>
+          <div id="link-check-results"></div>
+        </section>
       </div>
       <footer class="chi-footer"><span class="chi-footer__name">Chi導航</span><span id="site-version" class="chi-footer__version" aria-label="目前版本"></span></footer>
     </main>
@@ -93,6 +100,6 @@
 </div>
 <script src="auth-config.js?v=20261218b"></script>
 <script src="../js/sidebar-nav.js?v=20261229c"></script>
-<script src="admin.js?v=20261229c"></script>
+<script src="admin.js?v=20270102"></script>
 </body>
 </html>

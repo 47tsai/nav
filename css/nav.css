@@ -391,3 +391,30 @@ html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
 @media(max-width:767px){
   .topbar{position:sticky;top:0;z-index:30;background:var(--chi-color-surface);padding:12px 20px}
 }
+
+/* ===== 第二輪優化（2027-01-02 齊勾選 4 項中的主站 3 項）=====
+   圖示首字頭像、卡片右鍵/長按選單、搜尋無結果外部出口。
+   死鏈檢測在 admin.css。沒勾的（預覽12/圖示格/2欄/藥丸/最近使用/備用連結）不做。 */
+/* 首字頭像磚：尺寸跟 .card-logo 一致（26px，手機 24px），底色依站名取色不跳版 */
+.avatar-fallback{width:26px;height:26px;border-radius:8px;font-size:14px;line-height:1;
+  background:hsl(var(--avatar-hue,199) 65% 88%);color:hsl(var(--avatar-hue,199) 60% 32%)}
+html[data-chi-theme="dark"] .avatar-fallback{background:hsl(var(--avatar-hue,199) 45% 24%);color:hsl(var(--avatar-hue,199) 80% 80%)}
+@media(max-width:767px){.avatar-fallback{width:24px;height:24px;font-size:13px}}
+.card{-webkit-touch-callout:none}
+/* 卡片選單：比照 command-dialog 面板與 command-item hover，按鈕 6px 小圓角 */
+.card-menu{position:fixed;z-index:110;min-width:168px;padding:5px;border:1px solid var(--chi-color-line);
+  border-radius:10px;background:var(--chi-color-panel-strong);box-shadow:var(--chi-shadow-overlay)}
+.card-menu[hidden]{display:none}
+.card-menu-title{max-width:220px;padding:6px 10px 5px;color:var(--nav-color-text-subtle);font-size:11px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-menu-item{display:flex;width:100%;align-items:center;gap:9px;padding:8px 10px;border:0;border-radius:6px;
+  background:transparent;color:var(--nav-color-text-strong);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.card-menu-item svg{width:14px;height:14px;color:var(--chi-color-accent)}
+.card-menu-item:hover,.card-menu-item:focus-visible{background:var(--nav-color-accent-soft);color:var(--chi-color-accent-hover)}
+/* 搜尋無結果外部出口 */
+.search-exit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:16px;
+  border:1px dashed var(--chi-color-border-strong);border-radius:10px;color:var(--chi-color-text-muted);font-size:13px}
+.search-exit p{margin:0}
+.search-exit-link{padding:7px 13px;border:1px solid var(--chi-color-line);border-radius:6px;
+  background:var(--chi-color-surface);color:var(--chi-color-accent-tech);font-weight:700;text-decoration:none}
+.search-exit-link:hover{border-color:var(--chi-color-brand)}

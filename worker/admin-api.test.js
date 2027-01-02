@@ -460,3 +460,64 @@ test("health rejects duplicate category and subcategory names", async () => {
     });
   }
 });
+
+test("check-links classifies dead, blocked and ok links separately", async () => {
+  const data = [{ taxonomy: "工具", list: [{ term: "測試", links: [
+    { id: "nav_ok", title: "OK", url: "https://ok.example.com", description: "" },
+    { id: "nav_dead", title: "Dead", url: "https://dead.example.com", description: "" },
+    { id: "nav_blocked", title: "Blocked", url: "https://blocked.example.com", description: "" },
+    { id: "nav_head405", title: "Head405", url: "https://head405.example.com", description: "" },
+    { id: "nav_down", title: "Down", url: "https://down.example.com", description: "" }
+  ] }] }];
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  await withFetch(async (input, init = {}) => {
+    const url = String(input);
+    if (url.startsWith("https://auth.chi.qzz.io/")) {
+      return new Response(JSON.stringify({ sub: "chi-owner", aud: clientId }), {
+        status: 200, headers: { "Content-Type": "application/json" }
+      });
+    }
+    if (url.startsWith("https://api.github.com/")) {
+      return new Response(JSON.stringify({ type: "file", sha: "abc123", content: encoded }), {
+        status: 200, headers: { "Content-Type": "application/json" }
+      });
+    }
+    if (url.startsWith("https://ok.example.com")) return new Response(null, { status: 200 });
+    if (url.startsWith("https://dead.example.com")) return new Response(null, { status: 404 });
+    if (url.startsWith("https://blocked.example.com")) return new Response(null, { status: 403 });
+    if (url.startsWith("https://head405.example.com")) {
+      return new Response(null, { status: init.method === "HEAD" ? 405 : 200 });
+    }
+    throw new TypeError("fetch failed");
+  }, async () => {
+    const response = await worker.fetch(new Request("https://api.test/api/admin/check-links", {
+      method: "POST",
+      headers: {
+        Origin: origin,
+        Authorization: "Bearer " + "a".repeat(48),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ offset: 0, limit: 20 })
+    }), env);
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.total, 5);
+    const byId = Object.fromEntries(body.results.map(r => [r.id, r]));
+    assert.equal(byId.nav_ok.state, "ok");
+    assert.equal(byId.nav_dead.state, "dead");
+    assert.equal(byId.nav_dead.status, 404);
+    assert.equal(byId.nav_blocked.state, "blocked");
+    assert.equal(byId.nav_head405.state, "ok");
+    assert.equal(byId.nav_down.state, "unreachable");
+    assert.equal(byId.nav_down.status, null);
+  });
+});
+
+test("check-links requires authentication", async () => {
+  const response = await worker.fetch(new Request("https://api.test/api/admin/check-links", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ offset: 0, limit: 20 })
+  }), env);
+  assert.equal(response.status, 401);
+});

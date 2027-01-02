@@ -106,3 +106,17 @@ section[id]{scroll-margin-top:var(--chi-space-5)}
 .admin-search,.admin-filter{border-radius:var(--chi-radius-sm)}
 .admin-search:focus-within,.admin-filter:focus-within{border-color:var(--chi-color-accent);box-shadow:0 0 0 1px var(--chi-color-accent)}
 .admin-search .chi-input:focus,.admin-search .chi-input:focus-visible,.admin-filter .chi-select:focus,.admin-filter .chi-select:focus-visible{outline:none;box-shadow:none;border-color:transparent}
+
+/* ---------- 死鏈檢測（2027-01-02 齊勾選 deadlink）---------- */
+.link-check-status{color:var(--chi-color-text-secondary);font-size:var(--chi-font-size-caption)}
+.link-check-progress{height:6px;margin:var(--chi-space-2) 0 var(--chi-space-3);border-radius:999px;background:var(--chi-color-panel-muted);overflow:hidden}
+.link-check-progress span{display:block;height:100%;width:0;border-radius:999px;background:var(--chi-color-accent);transition:width .3s ease}
+.link-check-group{margin-top:var(--chi-space-4)}
+.link-check-group h3{margin:0 0 var(--chi-space-2);font-size:14px}
+.link-check-list{margin:0;padding:0;list-style:none}
+.link-check-list li{display:flex;flex-wrap:wrap;gap:4px var(--chi-space-3);align-items:baseline;padding:7px 0;border-bottom:1px solid var(--chi-color-line);font-size:13px}
+.link-check-name{font-weight:700;color:var(--chi-color-text-primary)}
+.link-check-url{color:var(--chi-color-text-muted);word-break:break-all}
+.link-check-state{margin-left:auto;white-space:nowrap;font-weight:700}
+.link-check-state--dead{color:var(--chi-color-danger,#d6455b)}
+.link-check-state--blocked,.link-check-state--timeout,.link-check-state--unreachable,.link-check-state--server-error,.link-check-state--other{color:var(--chi-color-warning,#b7791f)}

@@ -15,6 +15,38 @@ function cleanSite(body){if(!body||typeof body!=="object"||Array.isArray(body))t
 function findTarget(data,taxonomy,subcategory){const section=data.find(x=>x.taxonomy===taxonomy);if(!section)return null;if(!Array.isArray(section.list))return subcategory?null:section;if(!subcategory)return null;return section.list.find(x=>x.term===subcategory)||null}
 function hasDuplicate(data,site,ignoreId=null){const title=site.title.trim().toLocaleLowerCase(),url=normalizeUrl(site.url);return data.some(section=>(Array.isArray(section.list)?section.list:[section]).some(group=>group.links.some(link=>link.id!==ignoreId&&(link.title.trim().toLocaleLowerCase()===title&&normalizeUrl(link.url)===url))))}
 function errorStatus(error){return error?.code==="UPSTREAM_ERROR"||String(error?.message||"").startsWith("GitHub ")||String(error?.message||"").includes("GitHub 讀取失敗")?502:400}
+
+/* 死鏈檢測（2027-01-02 齊勾選 deadlink）：只檢資料集裡既有的網址，不接受任意 URL，
+ * 避免變成開放代理。分類分開標示，避免誤判：404/410 才算死鏈；401/403/405/429
+ * 是擋爬蟲或需登入；逾時與連不上另外標；5xx 是對方伺服器錯誤。只檢測，不改資料。 */
+function flattenLinks(data){const out=[];for(const section of data){const groups=Array.isArray(section.list)?section.list:[section];for(const group of groups)for(const link of group.links)out.push({id:link.id||"",title:link.title,url:link.url,taxonomy:section.taxonomy,subcategory:Array.isArray(section.list)?group.term:""})}return out}
+function classifyStatus(status){if(status>=200&&status<400)return"ok";if(status===404||status===410)return"dead";if([401,403,405,429].includes(status))return"blocked";if(status>=500)return"server-error";return"other"}
+async function checkOneLink(link){
+ const started=Date.now();
+ const attempt=async method=>{
+  const response=await fetch(link.url,{method,redirect:"follow",cache:"no-store",signal:AbortSignal.timeout(8000),headers:{"User-Agent":"Mozilla/5.0 (compatible; ChiNavLinkCheck/1.0)","Accept":"text/html,application/xhtml+xml,*/*;q=0.8"}});
+  const status=response.status,finalUrl=response.url||link.url;
+  try{await response.body?.cancel()}catch{}
+  return{status,finalUrl};
+ };
+ try{
+  let result=await attempt("HEAD");
+  if(result.status===405||result.status===501)result=await attempt("GET");
+  return{...link,status:result.status,state:classifyStatus(result.status),ms:Date.now()-started,...(result.finalUrl!==link.url?{finalUrl:result.finalUrl}:{})};
+ }catch(error){
+  const timedOut=error?.name==="TimeoutError"||error?.name==="AbortError";
+  return{...link,status:null,state:timedOut?"timeout":"unreachable",ms:Date.now()-started};
+ }
+}
+async function checkLinkBatch(links){
+ const results=new Array(links.length);
+ let next=0;
+ const workers=Array.from({length:Math.min(7,links.length)},async()=>{
+  while(next<links.length){const index=next++;results[index]=await checkOneLink(links[index])}
+ });
+ await Promise.all(workers);
+ return results;
+}
 async function route(request,env){
  const url=new URL(request.url);
  const path=url.pathname.replace(/\/+$/,"")||"/";
@@ -76,6 +108,18 @@ async function route(request,env){
    if(result.conflict)return reply({error:"資料剛被其他操作更新，請重新載入後再試。",code:"DATA_CONFLICT"},409);
    return reply({ok:true,sha:result.sha,commit:result.commit,count:result.count});
   }catch(e){return reply({error:e.message||"網站資料更新失敗。"},errorStatus(e))}
+ }
+ if(path==="/api/admin/check-links"&&request.method==="POST"){
+  try{
+   const body=await request.json().catch(()=>({}));
+   const offset=Math.max(0,Math.floor(Number(body?.offset)||0));
+   const limit=Math.min(25,Math.max(1,Math.floor(Number(body?.limit)||20)));
+   const current=await readData(env);
+   const links=flattenLinks(current.data);
+   const batch=links.slice(offset,offset+limit);
+   const results=await checkLinkBatch(batch);
+   return reply({ok:true,total:links.length,offset,results});
+  }catch(e){return reply({error:e.message||"死鏈檢測失敗。"},errorStatus(e))}
  }
  if(path==="/api/admin/categories"&&request.method==="GET"){
   try{
