@@ -35,7 +35,10 @@
     '</div>' +
     '<nav class="chi-sidebar__nav" id="js-nav-menu" aria-label="網站分類"></nav>' +
     '<div class="chi-sidebar__bottom">' +
-    '<button class="chi-sidebar__theme" type="button" data-chi-theme-toggle aria-label="切換主題" title="切換主題"><span aria-hidden="true" data-chi-theme-icon>◐</span></button>' +
+    '<label class="chi-sidebar__theme-label"><span>主題</span>' +
+    '<select class="chi-sidebar__theme-select" data-chi-theme-select aria-label="主題">' +
+    '<option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option>' +
+    '</select></label>' +
     '<span class="chi-sidebar__version">nav.chi.qzz.io</span>' +
     '</div>' +
     '</aside>' +
@@ -49,4 +52,20 @@
   if (host) host.outerHTML = SHELL;
   var mobile = document.getElementById('js-mobile-header');
   if (mobile) mobile.outerHTML = MOBILE_HEADER;
+
+  /* 主題明示選單（2027-01-02 齊勾選）：取代無標籤三段循環按鈕。
+     只呼叫 chi-system theme.js 的 ChiTheme.setMode／getMode，
+     儲存 key（chi-theme-mode）與三態邏輯完全不動。 */
+  var select = document.querySelector('[data-chi-theme-select]');
+  if (select) {
+    var sync = function () {
+      var mode = window.ChiTheme ? window.ChiTheme.getMode() : 'system';
+      if (select.value !== mode) select.value = mode;
+    };
+    sync();
+    select.addEventListener('change', function () {
+      if (window.ChiTheme) window.ChiTheme.setMode(select.value);
+    });
+    window.addEventListener('chi-theme-change', sync);
+  }
 })();

@@ -357,3 +357,36 @@ html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
   .page-tab,.command-trigger,.section-open,.search-clear{transition:none}
   .page-tab:active,.command-trigger:active,.section-open:active,.search-clear:active{transform:none}
 }
+
+/* ===== 勾選改版（2027-01-02，齊勾選 6 項）=====
+   桌面：拿掉跟側欄重複的主區大標題（首頁隱藏 .page-intro，分類頁仍顯示分類名）、
+   搜尋置中加寬＋刪快速開啟鈕、卡片改一行描述、星號 hover 才出現、主題明示選單。
+   手機：搜尋捲動吸頂。沒勾的（預覽 12 張／常用圖示格／手機 2 欄／藥丸折行）不做。 */
+.topbar{display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;align-items:center}
+.page-intro{justify-self:start;min-width:0}
+.page-intro[hidden]{display:none}
+.topbar-tools{width:100%;align-items:stretch}
+.card-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favorite-btn{transition:opacity var(--nav-transition),border-color var(--nav-transition),background var(--nav-transition),color var(--nav-transition)}
+@media (hover:hover) and (pointer:fine){
+  .favorite-btn{opacity:0}
+  .card:hover .favorite-btn,.favorite-btn:focus-visible,.favorite-btn.is-favorite{opacity:1}
+}
+.chi-sidebar__theme-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--chi-color-text-muted)}
+.chi-sidebar__theme-select{min-height:34px;padding:4px 8px;border:1px solid var(--chi-color-line);border-radius:6px;background:var(--chi-color-surface);color:var(--chi-color-text-primary);font:inherit;font-size:12.5px;cursor:pointer}
+/* 圖示列（平板／桌面收合）：選單收成窄寬，仍可點開選三態 */
+@media (min-width:768px) and (max-width:1023px){
+  .chi-sidebar__theme-label span{display:none}
+  .chi-sidebar__theme-select{width:52px;padding:4px 2px}
+}
+@media (min-width:1024px){
+  html[data-chi-sidebar-collapsed] .chi-sidebar__theme-label span{display:none}
+  html[data-chi-sidebar-collapsed] .chi-sidebar__theme-select{width:52px;padding:4px 2px}
+}
+@media(max-width:1100px){
+  .topbar{grid-template-columns:1fr;gap:14px}
+  .topbar-tools{width:100%}
+}
+@media(max-width:767px){
+  .topbar{position:sticky;top:0;z-index:30;background:var(--chi-color-surface);padding:12px 20px}
+}
