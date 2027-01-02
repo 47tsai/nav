@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.311.1",
+    "date": "2027-01-02",
+    "type": "commit",
+    "message": "feat(nav): 第二輪優化4項 — 圖示首字頭像/卡片右鍵長按選單/後台死鏈檢測/搜尋無結果外部出口",
+    "commit": "2563010cdb845cf84a5c5c6b839c5e8f6ad04be3"
+  },
+  {
     "version": "3.0.310.1",
     "date": "2027-01-02",
     "type": "commit",
