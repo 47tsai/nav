@@ -1,6 +1,6 @@
 {
-  "version": "3.0.307.1",
+  "version": "3.0.308.1",
   "date": "2027-01-02",
   "type": "commit",
-  "message": "feat(nav): 勾選改版6項 — 去重複標題/搜尋置中/卡片描述/星號hover/主題明示選單/手機搜尋吸頂"
+  "message": "fix(nav): 首頁搜尋置中（標題 hidden 時 grid 欄位錯位）＋收合側欄主題選單改圖示鈕"
 }

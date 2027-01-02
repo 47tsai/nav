@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.308.1",
+    "date": "2027-01-02",
+    "type": "commit",
+    "message": "fix(nav): 首頁搜尋置中（標題 hidden 時 grid 欄位錯位）＋收合側欄主題選單改圖示鈕",
+    "commit": "03d4608dea41bd962a28adb24f590b968dfbee32"
+  },
+  {
     "version": "3.0.307.1",
     "date": "2027-01-02",
     "type": "commit",
