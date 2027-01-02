@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.310.1",
+    "date": "2027-01-02",
+    "type": "commit",
+    "message": "content(nav): 全部 112 筆連結描述縮短至 4-8 字",
+    "commit": "ca3f6d783f36cf38c63a1a4abee38814ed2937fe"
+  },
+  {
     "version": "3.0.309.1",
     "date": "2027-01-02",
     "type": "commit",
