@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.307.1",
+    "date": "2027-01-02",
+    "type": "commit",
+    "message": "feat(nav): 勾選改版6項 — 去重複標題/搜尋置中/卡片描述/星號hover/主題明示選單/手機搜尋吸頂",
+    "commit": "773d08161fc6c2f214c558b2605e23ff393f313a"
+  },
+  {
     "version": "3.0.306.1",
     "date": "2026-12-29",
     "type": "commit",
