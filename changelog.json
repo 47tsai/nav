@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.0.312.1",
+    "date": "2027-01-02",
+    "type": "commit",
+    "message": "fix(nav): 死鏈檢測 HEAD 404/410 改 GET 重試，避免 sms 等站誤判",
+    "commit": "d5be83dc6934738219e9da4d276d76e3df06ef16"
+  },
+  {
     "version": "3.0.311.1",
     "date": "2027-01-02",
     "type": "commit",
