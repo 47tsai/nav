@@ -1,6 +1,6 @@
 {
-  "version": "3.0.308.1",
+  "version": "3.0.309.1",
   "date": "2027-01-02",
   "type": "commit",
-  "message": "fix(nav): 首頁搜尋置中（標題 hidden 時 grid 欄位錯位）＋收合側欄主題選單改圖示鈕"
+  "message": "content(nav): 全部 112 筆連結描述改進（具體短句、去除同名與空泛描述）"
 }
