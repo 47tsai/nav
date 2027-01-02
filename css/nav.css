@@ -365,7 +365,8 @@ html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
 .topbar{display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;align-items:center}
 .page-intro{justify-self:start;min-width:0}
 .page-intro[hidden]{display:none}
-.topbar-tools{width:100%;align-items:stretch}
+/* 首頁標題 hidden 時 grid item 消失，搜尋須明定第 2 欄，否則掉進第 1 欄靠左 */
+.topbar-tools{grid-column:2;width:100%;max-width:640px;margin-inline:auto;align-items:stretch}
 .card-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .favorite-btn{transition:opacity var(--nav-transition),border-color var(--nav-transition),background var(--nav-transition),color var(--nav-transition)}
 @media (hover:hover) and (pointer:fine){
@@ -374,18 +375,18 @@ html[data-chi-theme="dark"] .nav-cat-blue{--nav-cat:#60a5fa}
 }
 .chi-sidebar__theme-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--chi-color-text-muted)}
 .chi-sidebar__theme-select{min-height:34px;padding:4px 8px;border:1px solid var(--chi-color-line);border-radius:6px;background:var(--chi-color-surface);color:var(--chi-color-text-primary);font:inherit;font-size:12.5px;cursor:pointer}
-/* 圖示列（平板／桌面收合）：選單收成窄寬，仍可點開選三態 */
+/* 圖示列（平板／桌面收合）：選單收成圖示鈕（◐），不截斷文字，點開仍選三態 */
 @media (min-width:768px) and (max-width:1023px){
   .chi-sidebar__theme-label span{display:none}
-  .chi-sidebar__theme-select{width:52px;padding:4px 2px}
+  .chi-sidebar__theme-select{width:44px;padding:4px 0;appearance:none;-webkit-appearance:none;color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23888' stroke-width='2'/%3E%3Cpath d='M12 4a8 8 0 0 1 0 16z' fill='%23888'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:18px}
 }
 @media (min-width:1024px){
   html[data-chi-sidebar-collapsed] .chi-sidebar__theme-label span{display:none}
-  html[data-chi-sidebar-collapsed] .chi-sidebar__theme-select{width:52px;padding:4px 2px}
+  html[data-chi-sidebar-collapsed] .chi-sidebar__theme-select{width:44px;padding:4px 0;appearance:none;-webkit-appearance:none;color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23888' stroke-width='2'/%3E%3Cpath d='M12 4a8 8 0 0 1 0 16z' fill='%23888'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:18px}
 }
 @media(max-width:1100px){
   .topbar{grid-template-columns:1fr;gap:14px}
-  .topbar-tools{width:100%}
+  .topbar-tools{grid-column:1;width:100%}
 }
 @media(max-width:767px){
   .topbar{position:sticky;top:0;z-index:30;background:var(--chi-color-surface);padding:12px 20px}
